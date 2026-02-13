@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madrasa Result 2026</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f9; padding: 20px; display: flex; justify-content: center; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+        h2 { color: #333; margin-top: 0; }
+        input { width: 90%; padding: 12px; margin: 15px 0; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; }
+        button { width: 100%; padding: 12px; background: #28a745; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #218838; }
+        #result { margin-top: 20px; text-align: left; display: none; background: #e9ecef; padding: 15px; border-radius: 8px; }
+        .row { display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+        .label { font-weight: bold; color: #555; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Madrasa Result 2026</h2>
+    <p>Enter your Roll Number below:</p>
+    <input type="number" id="rollInput" placeholder="Ex: 101">
+    <button onclick="checkResult()">Check Result</button>
+    
+    <div id="result">
+        </div>
+</div>
+
+<script>
+    // ▼▼▼ PASTE YOUR GOOGLE SCRIPT URL BETWEEN THE QUOTES BELOW ▼▼▼
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxby6di9gjMeshlui5cD-1PR3nYGbu8hUGdl4-4OuWIFjSpysyHHbSRhV6JHk8O18UuyA/exec"; 
+
+    async function checkResult() {
+        const roll = document.getElementById('rollInput').value;
+        const resultDiv = document.getElementById('result');
+        const btn = document.querySelector('button');
+
+        if(!roll) return alert("Please enter a roll number!");
+        
+        btn.innerText = "Loading...";
+        resultDiv.style.display = 'none';
+
+        try {
+            // Fetch data from your Google Sheet
+            const response = await fetch(SCRIPT_URL + "?roll=" + roll);
+            const data = await response.json();
+
+            if (data.status === "success") {
+                resultDiv.innerHTML = `
+                    <div class="row"><span class="label">Name:</span> <span>${data.name}</span></div>
+                    <div class="row"><span class="label">Result:</span> <span>${data.result}</span></div>
+                    <div class="row"><span class="label">Marks:</span> <span>${data.marks}</span></div>
+                `;
+                resultDiv.style.display = 'block';
+            } else {
+                alert("Roll number not found. Please check again.");
+            }
+        } catch (error) {
+            alert("Connection failed. Check your internet.");
+        }
+        btn.innerText = "Check Result";
+    }
+</script>
+
+</body>
+</html>
